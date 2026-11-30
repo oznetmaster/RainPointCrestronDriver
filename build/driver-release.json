@@ -7,7 +7,7 @@
       "project": "RainPointCrestronDriver/RainPointCrestronDriver.csproj",
       "manifest": "RainPointCrestronDriver/RainPointCrestronDriver.json",
       "payload": "RainPointCrestronDriver.pkg",
-      "displayName": "RainPointCrestronDriver",
+      "displayName": "RainPoint Irrigation",
       "vendor": "RainPoint",
       "category": "Irrigation"
     }

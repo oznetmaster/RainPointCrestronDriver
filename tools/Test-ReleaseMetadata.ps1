@@ -10,10 +10,6 @@ if($props.Project.PropertyGroup.Version -cne $Version){throw 'Source version mis
 $manifest=Get-Content "$root/RainPointCrestronDriver/RainPointCrestronDriver.json" -Raw|ConvertFrom-Json
 $v=[version]$manifest.GeneralInformation.DriverVersion
 if("$($v.Major).$($v.Minor).$($v.Build)" -cne $Version){throw 'Driver manifest version mismatch.'}
-$delivery=Get-Content "$root/RainPointCrestronDriver/crestron-driver-package.json" -Raw|ConvertFrom-Json
-$expected=@{standardVersion='1.0';packageType='CrestronHomeDriver';driverPlatform='Crestron Home';payloadType='pkg';payloadFile='RainPointCrestronDriver.pkg';packageId='CrestronHomeDriver.RainPoint.Irrigation';packageVersion=$Version;displayName='RainPoint Irrigation';vendor='RainPoint';driverCategory='Irrigation'}
-foreach($key in $expected.Keys){if($delivery.$key -cne $expected[$key]){throw "Delivery manifest mismatch: $key"}}
-if($delivery.containsManagedDllPayload -isnot [bool] -or $delivery.containsManagedDllPayload){throw 'Delivery must not expose managed DLL payloads.'}
 $project=[xml](Get-Content "$root/RainPointCrestronDriver/RainPointCrestronDriver.csproj" -Raw)
 $tags=$project.Project.PropertyGroup.PackageTags -split ';'
 foreach($tag in @('crestron','crestron-home','driver','pkg')){if($tag -cnotin $tags){throw "Missing feed tag: $tag"}}

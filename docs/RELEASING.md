@@ -12,7 +12,7 @@ dotnet tool install --global dotnet-ilrepack --version 2.0.45
 ./tools/New-ReleaseAssets.ps1
 ```
 
-The asset script builds the production merge, runs package tests, validates the manifest and required UI resources, builds the NuGet distribution and verifies that it embeds the same `.pkg`. It emits the package, NuGet distribution, README, changelog, release notes, license, notices and SHA256SUMS.txt under an empty artifacts/release directory. Choose a new OutputDirectory when repeating a build; it does not overwrite an existing candidate.
+The asset script builds the production merge, runs package tests, and validates the driver manifest and required UI resources. The pinned BuildAutomation Cake task generates the NuGet wrapper manifest and package. The asset script checks the generated metadata, feed tags, archive contents and embedded `.pkg` before writing the release assets and SHA256SUMS.txt under an empty artifacts/release directory. Choose a new OutputDirectory when repeating a build to preserve the previous candidate.
 
 ## GitHub and NuGet setup
 

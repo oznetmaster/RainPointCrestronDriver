@@ -127,6 +127,11 @@ jobs:
         env:
           PACKAGE_VERSION: ${{ steps.version.outputs.package_version }}
         run: ./tools/New-ReleaseAssets.ps1 -Version $env:PACKAGE_VERSION
+      - name: Report extension UI findings
+        continue-on-error: true
+        uses: oznetmaster/BuildAutomation/.github/actions/driver-ui-report@8061ec028c303a9b52f438a4d59f7b04175a3ee6
+        with:
+          package: artifacts/release/RainPointCrestronDriver.pkg
       - uses: actions/upload-artifact@v4
         with:
           name: release-assets-${{ steps.version.outputs.package_version }}
@@ -211,6 +216,11 @@ jobs:
           RELEASE_VERSION: ${{ inputs.public_version }}
         with:
           task: release-assets
+      - name: Report extension UI findings
+        continue-on-error: true
+        uses: oznetmaster/BuildAutomation/.github/actions/driver-ui-report@8061ec028c303a9b52f438a4d59f7b04175a3ee6
+        with:
+          package: artifacts/release/RainPointCrestronDriver.pkg
       - uses: oznetmaster/BuildAutomation/.github/actions/release-freeze@d0973220540fa9a04e614d7f2a3f5e12e531b680
         with:
           version: ${{ inputs.public_version }}
