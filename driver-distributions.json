@@ -47,6 +47,23 @@
       "date": "2026-11-15",
       "status": "released",
       "nugetPayloadSha256": "673488e21327f98dfafc166eb24394daa7474364e312346e01c78c45d8c0c9b2"
+    },
+    {
+      "id": "public-1.1.6",
+      "channel": "public",
+      "publicVersion": "1.1.6",
+      "driverVersion": "1.1.006.0000",
+      "purpose": "Update RainPointClient and the merged System.Text.Json runtime",
+      "url": "https://github.com/oznetmaster/RainPointCrestronDriver/releases/tag/v1.1.6",
+      "packageSha256": "5f4d47041a3ded098eb6fb8c9fd813d55d407ce576eed92f9b0c6de629444600",
+      "releaseSourceCommit": "2ffd60e6a02874e308fd9f80d2efb421f6c429fb",
+      "status": "released",
+      "date": "2026-12-15",
+      "publicationRun": 49388450040,
+      "manifestSha256": "3bf0f5906ec5ecbf8b7f4bf8df6209cf4a2f18f32ef3b4a6dd6c3106ee20b222",
+      "nugetUrl": "https://www.nuget.org/packages/CrestronHomeDriver.RainPoint.Irrigation/1.1.6",
+      "nugetPayloadSha256": "63054acce8db7723ebcfe68ac34fc9e15eb76abde3808e9c6f52aaf991a6b985",
+      "publishedUtc": "2026-12-14T20:48:29Z"
     }
   ],
   "nugetDocumentationPatches": []
