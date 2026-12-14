@@ -1,6 +1,6 @@
 # Third-party notices
 
-RainPointCrestronDriver uses the released RainPointClient 1.2.0 NuGet package under its MIT license. Its protocol reference attributions and retained third-party notices are included under `RainPointCrestronDriver/IncludeInPkg/Licenses/RainPointClient`.
+RainPointCrestronDriver uses the released RainPointClient 1.3.0 NuGet package under its MIT license. Its protocol reference attributions and retained third-party notices are included under `RainPointCrestronDriver/IncludeInPkg/Licenses/RainPointClient`.
 
 MQTTnet and Microsoft runtime dependency licenses are preserved under `IncludeInPkg/Licenses`. Dependency components retain their original licenses; the driver's Commons Clause does not change those licenses.
 

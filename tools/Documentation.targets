@@ -4,6 +4,10 @@
     <PropertyGroup>
       <DocumentationPolicyArtifacts>$(MSBuildProjectDirectory)/obj/documentation-policy/$(Configuration)/$(TargetFramework)</DocumentationPolicyArtifacts>
     </PropertyGroup>
-    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)Documentation/Documentation.csproj&quot; --configuration Release --artifacts-path &quot;$(DocumentationPolicyArtifacts)&quot; --no-launch-profile -- &quot;$(MSBuildProjectDirectory)&quot;" />
+    <PropertyGroup>
+      <DocumentationDotNetHost Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</DocumentationDotNetHost>
+      <DocumentationDotNetHost Condition="'$(DocumentationDotNetHost)' == ''">dotnet</DocumentationDotNetHost>
+    </PropertyGroup>
+    <Exec Command="&quot;$(DocumentationDotNetHost)&quot; run --project &quot;$(MSBuildThisFileDirectory)Documentation/Documentation.csproj&quot; --configuration Release --artifacts-path &quot;$(DocumentationPolicyArtifacts)&quot; --no-launch-profile -- &quot;$(MSBuildProjectDirectory)&quot;" />
   </Target>
 </Project>

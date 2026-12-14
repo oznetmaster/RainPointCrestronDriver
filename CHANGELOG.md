@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.6](https://github.com/oznetmaster/RainPointCrestronDriver/releases/tag/v1.1.6) — 2026-12-15
+
+- Use RainPointClient 1.3.0 and ship System.Text.Json 10.0.16 in the driver package.
+- Show low battery when a timer reports code 3, meaning the battery is too low to operate.
+
 ## [1.1.5](https://github.com/oznetmaster/RainPointCrestronDriver/releases/tag/v1.1.5) - 2026-11-15
 
 - Keep 30-second cloud status reconciliation active alongside MQTT push, preventing quiet sessions and observer renewal from losing recent successful-contact evidence.
