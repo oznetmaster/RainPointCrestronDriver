@@ -70,6 +70,7 @@ public sealed class PollingContinuityTests
 					"An actual prolonged contact gap still becomes unknown under the unchanged90-second policy.");
 				}
 			Assert.That (handler.StatusReads, Is.GreaterThanOrEqualTo (2));
+			Assert.That (handler.ObserverRegistrations, Is.GreaterThanOrEqualTo (1), "Polling-only monitoring renews its cloud status subscription.");
 			Assert.That (handler.WateringWrites, Is.Zero);
 			}
 		finally
@@ -89,7 +90,7 @@ public sealed class PollingContinuityTests
 	private sealed class QuietTimerHandler : HttpMessageHandler
 		{
 		internal bool FailSecondRead;
-		internal int StatusReads, WateringWrites;
+		internal int StatusReads, ObserverRegistrations, WateringWrites;
 		protected override Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken token)
 			{
 			string path = request.RequestUri.AbsolutePath;
@@ -98,6 +99,11 @@ public sealed class PollingContinuityTests
 				reply = """{"code":0,"data":{"token":"fixture","tokenExpired":3600}}""";
 			else if (path.EndsWith ("/getDeviceByHid", StringComparison.Ordinal))
 				reply = """{"code":0,"data":[{"mid":101,"name":"Fixture hub","model":"HWG023WBRF","deviceName":"fixture-hub","productKey":"fixture-key","subDevices":[{"addr":2,"model":"HTV345FRF","name":"Quiet timer","portNumber":3}]}]}""";
+			else if (path == "/app/device/subscribeStatus" && request.Method == HttpMethod.Post)
+				{
+				Interlocked.Increment (ref ObserverRegistrations);
+				reply = """{"code":0,"data":{}}""";
+				}
 			else if (path.EndsWith ("/multipleDeviceStatus", StringComparison.Ordinal))
 				{
 				if (Interlocked.Increment (ref StatusReads) >= 2 && FailSecondRead)
